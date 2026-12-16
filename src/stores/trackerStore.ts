@@ -96,6 +96,15 @@ export const useTrackerStore = defineStore('tracker', () => {
     }
   }
 
+  function resetProgress() {
+    collectedMoons.value = []
+    collectedCaptures.value = []
+
+    for (const kingdom of kingdoms) {
+      coins.value[kingdom.slug] = 0
+    }
+  }
+
   function setCoins(slug: string, count: number) {
     coins.value[slug] = count
   }
@@ -108,6 +117,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     coinCount,
     toggleMoon,
     toggleCapture,
+    resetProgress,
     setCoins
   }
 })

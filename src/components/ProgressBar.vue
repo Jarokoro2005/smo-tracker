@@ -18,7 +18,7 @@ const percent = computed(() => {
       aria-label="Progress"
       :model-value="current"
       :max="total"
-      color="#318043"
+      color="var(--progress)"
       height="10"
       rounded
     />
