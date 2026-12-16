@@ -1,24 +1,68 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import moons from '../data/moons.json'
 import kingdoms from '../data/kingdoms.json'
 
+const storageKey = 'smo-tracker-progress'
+
+function loadProgress() {
+  try {
+    const text = localStorage.getItem(storageKey)
+    const data = JSON.parse(text)
+
+    if (data) {
+      return data
+    } else {
+      return {}
+    }
+  } catch {
+    return {}
+  }
+}
+
 export const useTrackerStore = defineStore('tracker', () => {
-  // State – ID získaných položiek a počet mincí v každom kráľovstve
+  const saved = loadProgress()
   const collectedMoons = ref([])
   const collectedCaptures = ref([])
   const coins = ref({})
 
-  for (const kingdom of kingdoms) {
-    coins.value[kingdom.slug] = 0
+  if (Array.isArray(saved.collectedMoons)) {
+    collectedMoons.value = saved.collectedMoons
   }
 
-  // Getters – súčty vypočítané zo stavu
+  if (Array.isArray(saved.collectedCaptures)) {
+    collectedCaptures.value = saved.collectedCaptures
+  }
+
+  const savedCoins = saved.coins || {}
+
+  for (const kingdom of kingdoms) {
+    const count = savedCoins[kingdom.slug]
+    coins.value[kingdom.slug] = 0
+
+    if (Number.isInteger(count) && count >= 0 && count <= kingdom.coins) {
+      coins.value[kingdom.slug] = count
+    }
+  }
+
+  watch([collectedMoons, collectedCaptures, coins], () => {
+    const progress = {
+      collectedMoons: collectedMoons.value,
+      collectedCaptures: collectedCaptures.value,
+      coins: coins.value
+    }
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(progress))
+    } catch {
+      return
+    }
+  }, { deep: true })
+
   const moonCount = computed(() => {
     let count = 0
     for (const moon of moons) {
       if (collectedMoons.value.includes(moon.id)) {
-        // Bežný mesiac má hodnotu 1, Multi Moon má hodnotu 3.
         count += moon.value
       }
     }
@@ -33,7 +77,6 @@ export const useTrackerStore = defineStore('tracker', () => {
     return count
   })
 
-  // Actions – funkcie, ktoré menia stav
   function toggleMoon(id) {
     if (collectedMoons.value.includes(id)) {
       collectedMoons.value = collectedMoons.value.filter(item => item !== id)
