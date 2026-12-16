@@ -1,0 +1,19 @@
+[
+  {"slug": "cap", "name": "Cap Kingdom", "image": "cap.jpg", "coins": 50},
+  {"slug": "cascade", "name": "Cascade Kingdom", "image": "cascade.jpg", "coins": 50},
+  {"slug": "sand", "name": "Sand Kingdom", "image": "sand.jpg", "coins": 100},
+  {"slug": "lake", "name": "Lake Kingdom", "image": "lake.jpg", "coins": 50},
+  {"slug": "wooded", "name": "Wooded Kingdom", "image": "wooded.jpg", "coins": 100},
+  {"slug": "cloud", "name": "Cloud Kingdom", "image": "cloud.jpg", "coins": 0},
+  {"slug": "lost", "name": "Lost Kingdom", "image": "lost.jpg", "coins": 50},
+  {"slug": "metro", "name": "Metro Kingdom", "image": "metro.jpg", "coins": 100},
+  {"slug": "snow", "name": "Snow Kingdom", "image": "snow.png", "coins": 50},
+  {"slug": "seaside", "name": "Seaside Kingdom", "image": "seaside.jpg", "coins": 100},
+  {"slug": "luncheon", "name": "Luncheon Kingdom", "image": "luncheon.jpg", "coins": 100},
+  {"slug": "ruined", "name": "Ruined Kingdom", "image": "ruined.jpg", "coins": 0},
+  {"slug": "bowser", "name": "Bowser's Kingdom", "image": "bowser.jpg", "coins": 100},
+  {"slug": "moon", "name": "Moon Kingdom", "image": "moon.jpg", "coins": 50},
+  {"slug": "mushroom", "name": "Mushroom Kingdom", "image": "mushroom.png", "coins": 100},
+  {"slug": "dark-side", "name": "Dark Side", "image": "dark-side.png", "coins": 0},
+  {"slug": "darker-side", "name": "Darker Side", "image": "darker-side.png", "coins": 0}
+]

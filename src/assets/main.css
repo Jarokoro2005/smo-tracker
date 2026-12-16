@@ -1,0 +1,232 @@
+body {
+  margin: 0;
+  background-color: #eee;
+  color: #2c3e50;
+  font-family: Arial, sans-serif;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Navigácia */
+nav {
+  background-color: #2c3e50;
+  border-bottom: 4px solid #d73535;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+nav a:hover, nav a.router-link-active {
+  text-decoration: underline;
+}
+
+/* Pätička */
+footer {
+  margin-top: auto;
+  background-color: #2c3e50;
+  border-top: 4px solid #d73535;
+  color: white;
+}
+
+footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+footer img {
+  width: 24px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+footer a {
+  color: white;
+}
+
+/* Karty na úvodnej stránke, kráľovstvá a Captures */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  width: 280px;
+  padding: 12px;
+  background-color: white;
+  border: 1px solid #ccc;
+  color: #2c3e50;
+  text-align: center;
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: #2c3e50;
+}
+
+.card h2 {
+  font-size: 21px;
+}
+
+.stat-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.landscape {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+}
+
+.capture {
+  width: 198px;
+  position: relative;
+  align-self: flex-start;
+}
+
+.capture label {
+  display: block;
+  cursor: pointer;
+}
+
+.capture img {
+  display: block;
+  height: 80px;
+  max-width: 65%;
+  object-fit: contain;
+  margin: 0 auto 15px;
+}
+
+.capture .hint {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.capture .location {
+  text-align: left;
+  margin: 12px 0 0;
+}
+
+.capture ul {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+
+/* Detail kráľovstva */
+.details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.details img {
+  width: 350px;
+  max-width: 100%;
+}
+
+.moon {
+  background-color: white;
+  border-bottom: 1px solid #ccc;
+  padding: 6px 12px;
+}
+
+.moon-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.moon-row label {
+  flex: 1;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.hint {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid #2c3e50;
+  border-radius: 50%;
+  color: #2c3e50;
+  background-color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hint:hover, .hint[aria-expanded="true"] {
+  color: white;
+  background-color: #2c3e50;
+}
+
+.location {
+  margin: 6px 0 10px;
+  padding: 10px 14px;
+  background-color: #f1f5f9;
+  border-left: 3px solid #2c3e50;
+}
+
+.location p {
+  margin: 5px 0 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.collected {
+  background-color: #d3efce;
+}
+
+/* Formuláre */
+input, select, button {
+  font-size: 16px;
+  padding: 6px;
+  margin: 3px;
+}
+
+input[type="number"] {
+  width: 55px;
+}
+
+input[type="search"] {
+  max-width: 95%;
+}
+
+progress {
+  accent-color: #318043;
+  max-width: 70%;
+}
+
+@media (max-width: 680px) {
+  .card {
+    width: 100%;
+  }
+
+  nav a {
+    margin-right: 10px;
+  }
+}
