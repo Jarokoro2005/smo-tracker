@@ -211,9 +211,33 @@ input[type="search"] {
   max-width: 95%;
 }
 
-progress {
-  accent-color: #318043;
-  max-width: 70%;
+.coin-button {
+  min-width: 36px;
+  background-color: #2c3e50;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.coin-button:disabled {
+  opacity: 0.45;
+}
+
+.coin-button:focus-visible {
+  outline: 2px solid #2c3e50;
+  outline-offset: 2px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 250px;
+  white-space: nowrap;
+}
+
+.card .progress {
+  margin: 0 auto;
 }
 
 @media (max-width: 680px) {

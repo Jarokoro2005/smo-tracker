@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { VBtn } from 'vuetify/components/VBtn'
+
 const props = defineProps<{
   count: number
   max: number
@@ -25,7 +27,14 @@ function changeCount(event: Event) {
 <template>
   <div>
     <div>Regional Coins:</div>
-    <button :disabled="count === 0" @click="emit('change-count', count - 1)">-</button>
+    <v-btn
+      class="coin-button"
+      aria-label="Remove one coin"
+      :disabled="count === 0"
+      @click="emit('change-count', count - 1)"
+    >
+      -
+    </v-btn>
     <input
       type="number"
       aria-label="Regional Coins"
@@ -35,6 +44,13 @@ function changeCount(event: Event) {
       @change="changeCount"
     />
     / {{ max }}
-    <button :disabled="count === max" @click="emit('change-count', count + 1)">+</button>
+    <v-btn
+      class="coin-button"
+      aria-label="Add one coin"
+      :disabled="count === max"
+      @click="emit('change-count', count + 1)"
+    >
+      +
+    </v-btn>
   </div>
 </template>

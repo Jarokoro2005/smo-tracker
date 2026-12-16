@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
 import KingdomsView from "../views/KingdomsView.vue";
-import KingdomDetailsView from "../views/KingdomDetailsView.vue";
 import CapturesView from "../views/CapturesView.vue";
 import NotFoundView from "../views/NotFoundView.vue";
 
@@ -13,7 +12,7 @@ const router = createRouter({
     {
       path: "/kingdoms/:slug",
       name: "kingdom-details",
-      component: KingdomDetailsView,
+      component: () => import("../views/KingdomDetailsView.vue"),
       props: true,
     },
     { path: "/captures", name: "captures", component: CapturesView },

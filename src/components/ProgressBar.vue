@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { VProgressLinear } from 'vuetify/components/VProgressLinear'
 
 const props = defineProps<{
   current: number
@@ -12,8 +13,15 @@ const percent = computed(() => {
 </script>
 
 <template>
-  <span>
-    <progress aria-label="Progress" :value="current" :max="total"></progress>
+  <div class="progress">
+    <v-progress-linear
+      aria-label="Progress"
+      :model-value="current"
+      :max="total"
+      color="#318043"
+      height="10"
+      rounded
+    />
     {{ percent }} %
-  </span>
+  </div>
 </template>
