@@ -12,15 +12,13 @@ function changeCount(event: Event) {
   const input = event.target
   if (!(input instanceof HTMLInputElement)) return
 
-  if (event.type === 'input' && !input.validity.valid) return
-
   let number = Math.floor(Number(input.value))
 
   if (number < 0) number = 0
   if (number > props.max) number = props.max
 
-  if (event.type === 'change') input.value = String(number)
-  if (number !== props.count) emit('change-count', number)
+  input.value = String(number)
+  emit('change-count', number)
 }
 </script>
 
@@ -34,7 +32,6 @@ function changeCount(event: Event) {
       min="0"
       :max="max"
       :value="count"
-      @input="changeCount"
       @change="changeCount"
     />
     / {{ max }}

@@ -2,7 +2,6 @@ import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import type { Coins, Progress } from '../types'
 import moons from '../data/moons.json'
-import captures from '../data/captures.json'
 import kingdoms from '../data/kingdoms.json'
 
 const storageKey = 'smo-tracker-progress'
@@ -35,11 +34,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   }
 
   if (Array.isArray(saved.collectedCaptures)) {
-    for (const capture of captures) {
-      if (saved.collectedCaptures.includes(capture.id)) {
-        collectedCaptures.value.push(capture.id)
-      }
-    }
+    collectedCaptures.value = saved.collectedCaptures
   }
 
   const savedCoins: Coins = saved.coins || {}
