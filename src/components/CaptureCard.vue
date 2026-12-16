@@ -1,12 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
+import type { Capture } from '../types'
 
-defineProps({
-  capture: Object,
-  collected: Boolean
-})
+defineProps<{
+  capture: Capture
+  collected: boolean
+}>()
 
-const emit = defineEmits(['toggle'])
+const emit = defineEmits<{
+  toggle: [id: number]
+}>()
 const showKingdoms = ref(false)
 </script>
 

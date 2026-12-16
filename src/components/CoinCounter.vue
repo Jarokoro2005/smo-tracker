@@ -1,19 +1,26 @@
-<script setup>
-const props = defineProps({
-  count: Number,
-  max: Number
-})
+<script setup lang="ts">
+const props = defineProps<{
+  count: number
+  max: number
+}>()
 
-const emit = defineEmits(['change-count'])
+const emit = defineEmits<{
+  'change-count': [count: number]
+}>()
 
-function changeCount(event) {
-  let number = Math.floor(event.target.value)
+function changeCount(event: Event) {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement)) return
+
+  if (event.type === 'input' && !input.validity.valid) return
+
+  let number = Math.floor(Number(input.value))
 
   if (number < 0) number = 0
   if (number > props.max) number = props.max
 
-  event.target.value = number
-  emit('change-count', number)
+  if (event.type === 'change') input.value = String(number)
+  if (number !== props.count) emit('change-count', number)
 }
 </script>
 
@@ -27,6 +34,7 @@ function changeCount(event) {
       min="0"
       :max="max"
       :value="count"
+      @input="changeCount"
       @change="changeCount"
     />
     / {{ max }}

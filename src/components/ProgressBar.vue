@@ -1,10 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps({
-  current: Number,
-  total: Number
-})
+const props = defineProps<{
+  current: number
+  total: number
+}>()
 
 const percent = computed(() => {
   return (props.current / props.total * 100).toFixed(1)

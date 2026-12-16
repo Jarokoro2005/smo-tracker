@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "type-check": "vue-tsc --noEmit",
+    "build": "npm run type-check && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -15,7 +16,9 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "^5.9.3",
     "vite": "^8.0.0",
-    "vite-plugin-vue-devtools": "^8.2.1"
+    "vite-plugin-vue-devtools": "^8.2.1",
+    "vue-tsc": "^3.4.2"
   }
 }

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import KingdomCard from '../components/KingdomCard.vue'
 import kingdoms from '../data/kingdoms.json'

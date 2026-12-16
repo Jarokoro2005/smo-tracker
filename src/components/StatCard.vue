@@ -1,13 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import ProgressBar from './ProgressBar.vue'
 
-defineProps({
-  title: String,
-  image: String,
-  current: Number,
-  total: Number,
-  page: String
-})
+defineProps<{
+  title: string
+  image: string
+  current: number
+  total: number
+  page: 'kingdoms' | 'captures'
+}>()
 </script>
 
 <template>

@@ -1,12 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
+import type { Moon } from '../types'
 
-defineProps({
-  moon: Object,
-  collected: Boolean
-})
+defineProps<{
+  moon: Moon
+  collected: boolean
+}>()
 
-const emit = defineEmits(['toggle'])
+const emit = defineEmits<{
+  toggle: [id: string]
+}>()
 const showLocation = ref(false)
 </script>
 

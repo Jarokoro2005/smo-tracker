@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import CaptureCard from '../components/CaptureCard.vue'
 import ProgressBar from '../components/ProgressBar.vue'

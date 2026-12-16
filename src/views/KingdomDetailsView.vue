@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import MoonItem from '../components/MoonItem.vue'
 import CoinCounter from '../components/CoinCounter.vue'
@@ -10,9 +10,9 @@ import { useTrackerStore } from '../stores/trackerStore'
 
 const tracker = useTrackerStore()
 
-const props = defineProps({
-  slug: String
-})
+const props = defineProps<{
+  slug: string
+}>()
 
 const search = ref('')
 const filter = ref('All')

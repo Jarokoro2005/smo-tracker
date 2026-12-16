@@ -1,13 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+import type { Kingdom } from '../types'
 import { useTrackerStore } from '../stores/trackerStore'
 import moons from '../data/moons.json'
 
 const tracker = useTrackerStore()
 
-const props = defineProps({
-  kingdom: Object
-})
+const props = defineProps<{
+  kingdom: Kingdom
+}>()
 
 const kingdomMoons = computed(() => {
   return moons.filter(moon => moon.kingdom === props.kingdom.slug)

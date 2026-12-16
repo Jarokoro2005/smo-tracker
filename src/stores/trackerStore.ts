@@ -1,13 +1,17 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
+import type { Coins, Progress } from '../types'
 import moons from '../data/moons.json'
+import captures from '../data/captures.json'
 import kingdoms from '../data/kingdoms.json'
 
 const storageKey = 'smo-tracker-progress'
 
-function loadProgress() {
+function loadProgress(): Partial<Progress> {
   try {
     const text = localStorage.getItem(storageKey)
+    if (text === null) return {}
+
     const data = JSON.parse(text)
 
     if (data) {
@@ -22,19 +26,23 @@ function loadProgress() {
 
 export const useTrackerStore = defineStore('tracker', () => {
   const saved = loadProgress()
-  const collectedMoons = ref([])
-  const collectedCaptures = ref([])
-  const coins = ref({})
+  const collectedMoons = ref<string[]>([])
+  const collectedCaptures = ref<number[]>([])
+  const coins = ref<Coins>({})
 
   if (Array.isArray(saved.collectedMoons)) {
     collectedMoons.value = saved.collectedMoons
   }
 
   if (Array.isArray(saved.collectedCaptures)) {
-    collectedCaptures.value = saved.collectedCaptures
+    for (const capture of captures) {
+      if (saved.collectedCaptures.includes(capture.id)) {
+        collectedCaptures.value.push(capture.id)
+      }
+    }
   }
 
-  const savedCoins = saved.coins || {}
+  const savedCoins: Coins = saved.coins || {}
 
   for (const kingdom of kingdoms) {
     const count = savedCoins[kingdom.slug]
@@ -46,7 +54,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   }
 
   watch([collectedMoons, collectedCaptures, coins], () => {
-    const progress = {
+    const progress: Progress = {
       collectedMoons: collectedMoons.value,
       collectedCaptures: collectedCaptures.value,
       coins: coins.value
@@ -77,7 +85,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     return count
   })
 
-  function toggleMoon(id) {
+  function toggleMoon(id: string) {
     if (collectedMoons.value.includes(id)) {
       collectedMoons.value = collectedMoons.value.filter(item => item !== id)
     } else {
@@ -85,7 +93,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     }
   }
 
-  function toggleCapture(id) {
+  function toggleCapture(id: number) {
     if (collectedCaptures.value.includes(id)) {
       collectedCaptures.value = collectedCaptures.value.filter(item => item !== id)
     } else {
@@ -93,7 +101,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     }
   }
 
-  function setCoins(slug, count) {
+  function setCoins(slug: string, count: number) {
     coins.value[slug] = count
   }
 
