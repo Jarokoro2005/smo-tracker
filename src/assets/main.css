@@ -73,12 +73,12 @@ nav img {
   margin-right: 6px;
 }
 
-nav a, footer a {
+nav a, footer button {
   color: white;
   text-decoration: none;
 }
 
-nav a:hover, nav a.router-link-active, footer a:hover {
+nav a:hover, nav a.router-link-active, footer button:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-color: #ff6d72;
@@ -113,6 +113,13 @@ nav a:hover, nav a.router-link-active, footer a:hover {
 footer {
   margin-top: auto;
   border-top: 1px solid #39475a;
+}
+
+footer button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 footer img {

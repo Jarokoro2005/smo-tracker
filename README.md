@@ -1,5 +1,7 @@
 # SMO Tracker
 
+[Otvoriť SMO Tracker na GitHub Pages](https://jarokoro2005.github.io/smo-tracker/)
+
 SMO Tracker je webová aplikácia na sledovanie postupu v hre **Super Mario Odyssey**. Hráč si v nej označuje získané mesiace a Captures a zapisuje počet regionálnych mincí v jednotlivých kráľovstvách.
 
 Aplikácia vznikla ako semestrálny projekt z predmetu Frontendové technológie. Používateľské rozhranie je v angličtine.

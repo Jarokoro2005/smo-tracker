@@ -1,3 +1,9 @@
+<script setup lang="ts">
+function scrollToTop() {
+  window.scrollTo(0, 0)
+}
+</script>
+
 <template>
   <footer>
     <div class="container">
@@ -5,7 +11,7 @@
         <img src="/images/moon.png" alt="" />
         SMO Tracker
       </strong>
-      <a href="#app">Back to top ↑</a>
+      <button type="button" @click="scrollToTop">Back to top ↑</button>
     </div>
   </footer>
 </template>

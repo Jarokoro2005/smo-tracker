@@ -24,7 +24,7 @@ const found = computed(() => {
     class="card"
     :to="{ name: 'kingdom-details', params: { slug: kingdom.slug } }"
   >
-    <img class="landscape" :src="'/images/kingdoms/' + kingdom.image" alt="" />
+    <img class="landscape" :src="'images/kingdoms/' + kingdom.image" alt="" />
     <h2>{{ kingdom.name }}</h2>
     <p>Moon list: {{ found.length }} / {{ kingdomMoons.length }}</p>
     <p v-if="kingdom.coins > 0">

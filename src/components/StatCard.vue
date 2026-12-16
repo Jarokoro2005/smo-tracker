@@ -12,7 +12,7 @@ defineProps<{
 
 <template>
   <RouterLink class="card" :to="{ name: page }">
-    <img :src="'/images/' + image" alt="" class="stat-image" />
+    <img :src="'images/' + image" alt="" class="stat-image" />
     <h2>{{ title }}</h2>
     <p>{{ current }} / {{ total }}</p>
     <ProgressBar :current="current" :total="total" />

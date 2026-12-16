@@ -49,7 +49,7 @@ const filteredMoons = computed(() => {
     <h1>{{ kingdom.name }}</h1>
 
     <div class="details">
-      <img :src="'/images/kingdoms/' + kingdom.image" :alt="kingdom.name" />
+      <img :src="'images/kingdoms/' + kingdom.image" :alt="kingdom.name" />
       <div>
         <CoinCounter
           v-if="kingdom.coins > 0"

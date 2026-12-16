@@ -16,7 +16,7 @@ const showKingdoms = ref(false)
 <template>
   <div class="card capture" :class="{ collected }">
     <label>
-      <img :src="'/images/captures/' + capture.image" alt="" />
+      <img :src="'images/captures/' + capture.image" alt="" />
       <input type="checkbox" :checked="collected" @change="emit('toggle', capture.id)" />
       {{ capture.id }}. {{ capture.name }}
     </label>
